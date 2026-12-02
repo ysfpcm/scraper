@@ -58,7 +58,7 @@ function extractTitle($) {
     return (node.children || []).map(headingText).join('');
   }
 
-  return $('h1, h2, h3').toArray()
+  return $('h1, h2, h3, h4, h5, h6').toArray()
     .map(element => headingText(element).replace(/[ \t\r\n\f]+/g, ' ').trim())
     .find(Boolean);
 }
