@@ -43,7 +43,7 @@ function readExistingData(filePath) {
     throw error;
   }
 
-  const data = JSON.parse(contents);
+  const data = JSON.parse(contents.replace(/^\uFEFF/, ''));
   if (!Array.isArray(data)) {
     throw new Error('Expected scraped data to be a JSON array');
   }
