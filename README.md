@@ -35,8 +35,8 @@ elements (such as divs, sections, and blockquotes) within paragraphs and list
 items separate adjacent text onto new lines. Script and style content is excluded
 from extracted text. HTML whitespace within each content line is normalized to
 spaces. The first heading (h1 through h6) with nonempty text is used as the
-title, ignoring script and style content. Heading
-line breaks and HTML whitespace are normalized to spaces.
+title, ignoring script and style content. Heading line breaks, nested block
+boundaries, and HTML whitespace are normalized to spaces.
 
 If any page cannot be fetched or does not contain a title and content, the
 response has status 502, with those URLs in `failedUrls`. Successfully scraped
