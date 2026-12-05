@@ -32,6 +32,14 @@ const TARGET_URLS = [
   'https://help.exatouch.com/knowledge-base/label-a-modifier-group/',
 ];
 
+const BLOCK_ELEMENTS = new Set([
+  'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div', 'dl',
+  'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2',
+  'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav', 'ol', 'p',
+  'pre', 'section', 'summary', 'table', 'tbody', 'td', 'tfoot', 'th',
+  'thead', 'tr', 'ul',
+]);
+
 function readExistingData(filePath) {
   let contents;
   try {
@@ -55,7 +63,8 @@ function extractTitle($) {
     if (node.name === 'script' || node.name === 'style') return '';
     if (node.name === 'br') return ' ';
     if (node.type === 'text') return node.data;
-    return (node.children || []).map(headingText).join('');
+    const text = (node.children || []).map(headingText).join('');
+    return BLOCK_ELEMENTS.has(node.name) ? ` ${text} ` : text;
   }
 
   return $('h1, h2, h3, h4, h5, h6').toArray()
@@ -66,13 +75,6 @@ function extractTitle($) {
 function extractContent($) {
   const lines = [];
   let currentLine = '';
-  const blockElements = new Set([
-    'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div', 'dl',
-    'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2',
-    'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav', 'ol', 'p',
-    'pre', 'section', 'summary', 'table', 'tbody', 'td', 'tfoot', 'th',
-    'thead', 'tr', 'ul',
-  ]);
 
   function flush() {
     const line = currentLine.replace(/[ \t\r\n\f]+/g, ' ').trim();
@@ -84,7 +86,7 @@ function extractContent($) {
 
   function visit(node) {
     if (node.name === 'script' || node.name === 'style') return;
-    const isBlock = blockElements.has(node.name);
+    const isBlock = BLOCK_ELEMENTS.has(node.name);
     if (isBlock || node.name === 'br') flush();
     if (node.type === 'text') currentLine += node.data;
     if (node.children) node.children.forEach(visit);
