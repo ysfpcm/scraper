@@ -194,8 +194,9 @@ export default async function handler(req, res) {
       }
     }
 
-    if (failedUrls.length > 0) {
-      res.status(502).json({ message: 'Scraping incomplete', data: savedArticles, failedUrls });
+    const unresolvedUrls = failedUrls.filter(url => !currentData.some(article => article?.url === url));
+    if (unresolvedUrls.length > 0) {
+      res.status(502).json({ message: 'Scraping incomplete', data: savedArticles, failedUrls: unresolvedUrls });
       return;
     }
 
